@@ -22,8 +22,11 @@ A protocol has one or many versions.
 
 A protocol version:
 - has a single file, which contains a `protocol.json` definition
+- Is uniquely identified by its protocol's ID + the Version ID (specified in the protocol.json)
 - defines the content and format of an interview. 
 - has many data documents (user responses, analytics sources, etc.)
+
+The filename associated with a protocol version may be changed internally. Files may be edited and replaced by the user.
 
 ## Devices
 
