@@ -10,7 +10,8 @@ You will need two things in order to use entity resolution:
 
 Entity resolution is used to connect nodes between sessions, for this reason you should start with a dataset of at least 2 sessions.
 
-For this example you should start with the protocol found here: 
+For this example you should start with the protocol found here:  
+https://github.com/complexdatacollective/entity-resolution-sample/blob/master/examples/protocols/Simple%20Entity%20Resolution%20Protocol.netcanvas
 
 ### An entity resolver
 
@@ -22,7 +23,8 @@ The resolver will receive nodes over **stdin**, and should return results over *
 
 Server assumes the resolver will be an interpreted script written in python.
 
-For this example you should start with the resolver found here: https://github.com/complexdatacollective/entity-resolution-sample/blob/master/EntityResolution.py
+For this example you should start with the resolver found here:  
+https://github.com/complexdatacollective/entity-resolution-sample/blob/master/EntityResolution.py
 
 # Walkthrough
 
@@ -54,13 +56,18 @@ Prerequisites:
 
 ## Follow up resolutions
 
-If you add new sessions you may wish to also resolve them. Resolutions are cumulative, meaning this feature will attempt to resolve these later sessions with any previous resolutions.
+If you add new sessions you may wish to also resolve them. Resolutions are cumulative, meaning this feature will attempt to resolve these later sessions with any previous resolutions. These steps assume you have already created previous resolutions by following steps here:  
+https://github.com/complexdatacollective/Server/wiki/_new#resolving-sessions
 
-1. Download the example resolver from https://github.com/complexdatacollective/entity-resolution-sample/
-1. Install the protocol found in `/examples/protocols/Simple Entity Resolution Protocol.netcanvas` in Server and Interviewer.
-1. Create at least 2 example sessions.
-1. Export those sessions to Server.
+1. Create at least one extra session in Interviewer, and export it to Server.
 1. In Server, go to the Simple protocol workspace and click the "Resolve data" tab
 1. Go to the "Resolve Sessions" section
-1. You will not be able to se the ego cast type as this may cause conflicts with previous data
-1. Continue other steps from https://github.com/complexdatacollective/Server/wiki/_new#resolving-sessions
+1. You will not be able to set the ego cast type (this could cause conflicts with previous resolutions)
+1. Interpreter will be set to the same location as the latest resolution, but can be changed.
+1. The Resolver Script Path will also be set to the same path as the last resolution, and can be changed.
+1. Click Begin Entity Resolution  
+   The script will receive:
+     - Previously resolved nodes from earlier sessions, in their resolved state
+     - Nodes from new sessions will be unchanged.
+1. For each pair you may select a combination of attributes, or 'Not a match'
+1. After you confirm the last match you will be presented with a summary screen, click "Save and Export" (and export will be generated with the default export settings, but with all sessions merged)
